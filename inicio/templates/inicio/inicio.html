@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+  <h2>Bienvenido 👋</h2>
+
+  <p>
+    Hoy aprenderás <b>Templates</b>: variables, tags y herencia.
+  </p>
+
+  <p class="muted">
+    Fecha/hora (desde la vista): <b>{{ ahora|date:"d/m/Y H:i" }}</b>
+  </p>
+
+  <h3>Lista de frutas</h3>
+  <p style = "color:red">Variable: {{ variable }}</p>
+  <ul>
+    {% for tema in temas %}
+      <li>{{ tema }}</li>
+      {% empty %}
+      <p> No hay registros en esta tabla</p>
+    {% endfor %}
+  </ul>
+
+  {% if estado == "rechazado" %}
+    <p style = "color:red"><b>Modo:</b> rechazado ✅</p>
+  {% elif estado == "pendiente" %}
+    <p style = "color:orange"><b>Modo:</b> pendiente ✅</p>
+  {% elif estado == "proceso" %}
+    <p style = "color:blue"><b>Modo:</b> proceso ✅</p>
+  {% elif estado == "completado" %}
+    <p style = "color:green"><b>Modo:</b> completado ✅</p>
+  {% else %}
+    <p style = "color.cyan"><b>Modo:</b> Opción no valida 🤓</p>
+  {% endif %}
+{% endblock %}
